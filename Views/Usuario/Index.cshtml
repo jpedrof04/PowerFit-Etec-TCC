@@ -1,139 +1,113 @@
-@model SysPost.ViewModels.PerfilViewModel
+@model PerfilViewModel
 @{
-    ViewData["Title"] = "Minha Área";
-    var exibirForm = ViewBag.ExibirForm ?? false;
+    ViewData["Title"] = "Meu Perfil";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-8 col-lg-6">
-
-        <div class="card mb-4">
-            <div class="profile-header">
-                @if (Model.FotoPerfil != null && Model.FotoPerfil.Length > 0)
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-0 shadow text-center p-4">
+            <div class="avatar-container mb-3">
+                @if (Model.FotoPerfil != null)
                 {
-                    var base64 = Convert.ToBase64String(Model.FotoPerfil);
-                    <img src="data:image;base64,@base64" class="profile-avatar" alt="Foto" />
+                    <img src="data:image;base64,@Convert.ToBase64String(Model.FotoPerfil)"
+                         class="profile-avatar" alt="Foto" />
                 }
                 else
                 {
                     <div class="profile-avatar-placeholder">
-                        <i class="bi bi-person-fill text-muted" style="font-size:2.5rem;"></i>
+                        <i class="bi bi-person-fill"></i>
                     </div>
                 }
+            </div>
+            <h5 class="fw-bold">@Model.NomeCompleto</h5>
+            <span class="badge bg-primary mb-2">@Model.Perfil</span>
+            <p class="text-muted small">Membro desde @Model.DataCadastro.ToString("dd/MM/yyyy")</p>
 
-                <h4 class="fw-bold mb-1">@Model.NomeCompleto</h4>
-                <p class="text-muted small mb-1"><i class="bi bi-envelope-fill me-1"></i>@Model.Email</p>
+            @if (Model.Ativo)
+            {
+                <span class="badge bg-success">Ativo</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">Inativo</span>
+            }
 
-                <span class="badge bg-primary mb-3">@Model.Perfil</span>
+            <hr />
+            <a asp-controller="Account" asp-action="EditarPerfil" class="btn btn-outline-primary btn-sm w-100">
+                <i class="bi bi-pencil me-1"></i>Editar Perfil
+            </a>
+        </div>
+    </div>
 
+    <div class="col-md-8">
+        <div class="card border-0 shadow mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Informacoes Pessoais</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Email</small>
+                        <span>@Model.Email</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Telefone</small>
+                        <span>@(Model.Telefone ?? "—")</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Data de Nascimento</small>
+                        <span>@(Model.DataNascimento?.ToString("dd/MM/yyyy") ?? "—")</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">CPF</small>
+                        <span>@(Model.Cpf ?? "—")</span>
+                    </div>
+                </div>
                 @if (!string.IsNullOrEmpty(Model.Bio))
                 {
-                    <p class="text-muted small">@Model.Bio</p>
+                    <hr />
+                    <small class="text-muted d-block">Bio</small>
+                    <p class="mb-0">@Model.Bio</p>
                 }
+            </div>
+        </div>
 
-                <p class="text-dim small">
-                    <i class="bi bi-calendar me-1"></i>
-                    Membro desde @Model.DataCadastro.ToString("dd/MM/yyyy")
-                </p>
-
-                <div class="d-flex justify-content-center gap-2 flex-wrap">
-                    <button class="btn btn-outline-primary btn-sm" onclick="toggleEdit()">
-                        <i class="bi bi-pencil me-1"></i>Editar Perfil
-                    </button>
-
-                    @if (Model.Perfil == "Admin")
-                    {
-                        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-shield-fill-check me-1"></i>Administração
-                        </a>
-                    }
+        <div class="card border-0 shadow mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-heart-pulse me-2"></i>Informacoes Fisicas</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Altura</small>
+                        <span>@(Model.Altura?.ToString("F2") ?? "—") m</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Peso</small>
+                        <span>@(Model.Peso?.ToString("F1") ?? "—") kg</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Objetivo</small>
+                        <span>@(Model.Objetivo ?? "—")</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="card" id="editCard" style="display:@(exibirForm ? "block" : "none")">
-            <div class="card-body p-4">
-                <div class="text-center mb-4">
-                    <i class="bi bi-pencil text-primary" style="font-size:1.5rem;"></i>
-                    <h5 class="fw-bold mt-2">Editar Perfil</h5>
+        <div class="card border-0 shadow">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-trophy me-2"></i>Plano</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Plano Atual</small>
+                        <span class="fw-bold text-primary">@Model.Plano</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Vencimento</small>
+                        <span>@(Model.DataVencimento?.ToString("dd/MM/yyyy") ?? "—")</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Contato Emergencia</small>
+                        <span>@(Model.ContatoEmergencia ?? "—")</span>
+                    </div>
                 </div>
-
-                @if (Model.FotoPerfil != null && Model.FotoPerfil.Length > 0)
-                {
-                    var base64 = Convert.ToBase64String(Model.FotoPerfil);
-                    <div class="text-center mb-4">
-                        <img src="data:image;base64,@base64"
-                             id="preview"
-                             class="profile-avatar" style="width:80px;height:80px;" />
-                    </div>
-                }
-                else
-                {
-                    <div class="text-center mb-4">
-                        <div class="profile-avatar-placeholder" id="preview-placeholder" style="width:80px;height:80px;">
-                            <i class="bi bi-person-fill text-muted" style="font-size:2rem;"></i>
-                        </div>
-                    </div>
-                }
-
-                <form asp-action="EditarPerfil" method="post" enctype="multipart/form-data">
-                    @Html.AntiForgeryToken()
-
-                    <div class="mb-3">
-                        <label class="form-label">Nome completo</label>
-                        <input name="NomeCompleto" class="form-control" value="@Model.NomeCompleto" required />
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Bio</label>
-                        <textarea name="Bio" class="form-control" rows="3">@Model.Bio</textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Foto de perfil</label>
-                        <input name="FotoArquivo" class="form-control" type="file"
-                               accept="image/*" onchange="previewFoto(this)" />
-                        <div class="form-text">Máximo 2MB. Formatos: JPG, PNG, GIF, WEBP.</div>
-                    </div>
-
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg me-1"></i>Salvar
-                        </button>
-                        <button type="button" class="btn btn-outline-secondary" onclick="toggleEdit()">Cancelar</button>
-                    </div>
-                </form>
             </div>
         </div>
-
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        function toggleEdit() {
-            const card = document.getElementById('editCard');
-            card.style.display = card.style.display === 'none' ? 'block' : 'none';
-            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function previewFoto(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    let img = document.getElementById('preview');
-                    const placeholder = document.getElementById('preview-placeholder');
-                    if (!img) {
-                        img = document.createElement('img');
-                        img.id = 'preview';
-                        img.className = 'profile-avatar';
-                        img.style = 'width:80px;height:80px;';
-                        if (placeholder) placeholder.replaceWith(img);
-                    }
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
-}

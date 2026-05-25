@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace SysPost.Services;
+namespace PowerFit.Services;
 
 public class QueryMonitor
 {

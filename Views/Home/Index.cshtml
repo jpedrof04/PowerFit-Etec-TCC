@@ -1,292 +1,151 @@
-﻿@using SysPost.Models
-
-@{
-    var posts = ViewBag.Posts as List<Post>;
-    var filtroNome = ViewBag.FiltroUsuarioNome as string;
-    var filtroTopico = ViewBag.FiltroTopico as TopicoPost?;
-    var filtroOrdenar = ViewBag.FiltroOrdenar as string;
-    var dbQueries = ViewBag.DbQueries as int?;
-    var dbTimeMs = ViewBag.DbTimeMs as double?;
-    var dbLastMs = ViewBag.DbLastMs as double?;
-    var currentUserId = ViewBag.CurrentUserId as string;
+﻿@{
+    ViewData["Title"] = "PowerFit Academia";
+    var isAuth = User.Identity?.IsAuthenticated == true;
 }
 
+<div class="landing-page">
 
-<button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Filtros e monitor">
-    <i class="bi bi-funnel"></i>
-    <span>Filtros</span>
-</button>
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-lightning-fill me-1"></i>Transforme seu corpo
+            </div>
+            <h1 class="hero-title">
+                <span>Power</span>Fit<br>Academia
+            </h1>
+            <p class="hero-subtitle">
+                Sua jornada fitness comeca aqui. Equipamentos modernos, profissionais qualificados 
+                e uma comunidade que te impulsiona a cada repeticao.
+            </p>
+            <div class="hero-cta">
+                @if (isAuth)
+                {
+                    <a asp-controller="Account" asp-action="Perfil" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-fill me-2"></i>Meu Perfil
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Matricule-se Agora
+                    </a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
 
-<div class="feed-layout">
+    <section class="section-padding">
+        <h2 class="section-title">Por que <span class="text-primary">PowerFit</span>?</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Estrutura completa para voce alcancar seus objetivos</p>
 
-    <!-- ─── POSTS ─── -->
-    <div class="feed-posts">
-        @if (posts != null && posts.Any())
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-tools"></i></div>
+                <h5>Equipamentos Modernos</h5>
+                <p>Maquinas de ultima geracao para todos os tipos de treino, do cardio a musculacao.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-people-fill"></i></div>
+                <h5>Profissionais Expert</h5>
+                <p>Instrutores certificados e experientes para te guiar em cada exercicio.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-calendar-check-fill"></i></div>
+                <h5>Horarios Flexiveis</h5>
+                <p>Aberto todos os dias das 6h as 23h. Treine no horario que funcionar melhor pra voce.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                <h5>Avaliacao Fisica</h5>
+                <p>Avaliacao completa para acompanhar sua evolucao e ajustar seu treino.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-wifi"></i></div>
+                <h5>App Exclusivo</h5>
+                <p>Acompanhe seu progresso, agende aulas e veja seus treinos pelo celular.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-cup-hot-fill"></i></div>
+                <h5>Area de Convivência</h5>
+                <p>Espaco com suplementacao, agua filtrada e area de descanso.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="border-top:1px solid var(--border-subtle);">
+        <h2 class="section-title">Nossos <span class="text-primary">Planos</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Escolha o plano ideal para voce</p>
+
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-name">Basico</div>
+                <div class="plan-price">R$ 79<small>/mes</small></div>
+                <ul class="plan-features">
+                    <li><i class="bi bi-check-lg"></i>Musculacao livre</li>
+                    <li><i class="bi bi-check-lg"></i>Horario comercial</li>
+                    <li><i class="bi bi-check-lg"></i>Avaliacao fisica semestral</li>
+                    <li><i class="bi bi-check-lg"></i>Acesso ao app</li>
+                </ul>
+                @if (!isAuth)
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary w-100">Quero esse</a>
+                }
+            </div>
+
+            <div class="plan-card featured">
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">R$ 129<small>/mes</small></div>
+                <ul class="plan-features">
+                    <li><i class="bi bi-check-lg"></i>Tudo do Basico</li>
+                    <li><i class="bi bi-check-lg"></i>Horario livre (6h-23h)</li>
+                    <li><i class="bi bi-check-lg"></i>Aulas coletivas (yoga, fit dance, pilates)</li>
+                    <li><i class="bi bi-check-lg"></i>Avaliacao fisica trimestral</li>
+                    <li><i class="bi bi-check-lg"></i>Personal trainer 1x/semana</li>
+                </ul>
+                @if (!isAuth)
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary w-100">Quero esse</a>
+                }
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">VIP</div>
+                <div class="plan-price">R$ 199<small>/mes</small></div>
+                <ul class="plan-features">
+                    <li><i class="bi bi-check-lg"></i>Tudo do Premium</li>
+                    <li><i class="bi bi-check-lg"></i>Personal trainer 3x/semana</li>
+                    <li><i class="bi bi-check-lg"></i>Nutricionista parceiro</li>
+                    <li><i class="bi bi-check-lg"></i>Acesso ilimitado ao app</li>
+                    <li><i class="bi bi-check-lg"></i>Estacionamento VIP</li>
+                </ul>
+                @if (!isAuth)
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary w-100">Quero esse</a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Pronto para <span class="text-primary">transformar</span> seu corpo?</h2>
+        <p>Venha fazer parte da maior academia da regiao. Resultados reais comecam aqui.</p>
+        @if (isAuth)
         {
-            @foreach (var post in posts)
-            {
-                <div class="post-card">
-                    <div class="post-card-header">
-                        <div class="post-author">
-                            <div class="author-avatar">
-                                @if (post.Usuario.FotoPerfil != null)
-                                {
-                                    <img src="data:image/png;base64,@Convert.ToBase64String(post.Usuario.FotoPerfil)" />
-                                }
-                                else
-                                {
-                                    <i class="bi bi-person-fill"></i>
-                                }
-                            </div>
-                            <div class="author-info">
-                                <a asp-controller="Home" asp-action="Index" asp-route-usuarioNome="@post.Usuario.NomeCompleto" class="author-name">
-                                    @post.Usuario.NomeCompleto
-                                </a>
-                                <span class="post-date">@post.DataCriacao.ToString("dd MMM yyyy")</span>
-                            </div>
-                        </div>
-                        <div class="post-card-header-right">
-                            <a asp-controller="Home" asp-action="Index" asp-route-topico="@((int)post.Topico)">
-                                <span class="topic-badge">@post.Topico</span>
-                            </a>
-                            <a asp-controller="Post" asp-action="Detalhes" asp-route-id="@post.Id" class="ver-mais-link">ver +</a>
-                        </div>
-                    </div>
-
-                    <div class="post-card-body">
-                        <a asp-controller="Post" asp-action="Detalhes" asp-route-id="@post.Id" class="post-card-title">
-                            @post.Titulo
-                        </a>
-                        <p class="post-card-desc">@post.Descricao</p>
-
-                        @if (!string.IsNullOrEmpty(post.Detalhamento))
-                        {
-                            <div class="card-info-section">@post.Detalhamento</div>
-                        }
-
-                        @if (!string.IsNullOrEmpty(post.InformacaoEspecial))
-                        {
-                            <pre class="card-info-section info-special"><i class="bi bi-code-slash me-1"></i>@post.InformacaoEspecial</pre>
-                        }
-                    </div>
-
-                    @if (post.Imagem != null)
-                    {
-                        var base64 = Convert.ToBase64String(post.Imagem);
-                        <div class="post-card-img">
-                            <img src="data:image/png;base64,@base64" />
-                        </div>
-                    }
-
-                    <div class="post-card-footer">
-                        <button type="button" class="post-action" onclick="openComments(@post.Id)">
-                            <i class="bi bi-chat-dots"></i>
-                            <span>@post.Comentarios.Count</span>
-                        </button>
-
-                        @{
-                            var userLiked = User.Identity?.IsAuthenticated == true && post.Likes.Any(l => l.UsuarioId == currentUserId);
-                        }
-                        <form asp-controller="Post" asp-action="Like" method="post" class="d-inline">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="postId" value="@post.Id" />
-                            <button type="submit" class="post-action @(userLiked ? "liked" : "")">
-                                <i class="bi @(userLiked ? "bi-hand-thumbs-up-fill" : "bi-hand-thumbs-up")"></i>
-                                <span>@post.Likes.Count</span>
-                            </button>
-                        </form>
-
-                        @if (User.Identity?.IsAuthenticated == true && post.UsuarioId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
-                        {
-                            <a asp-controller="Post" asp-action="Edit" asp-route-id="@post.Id" class="post-action">
-                                <i class="bi bi-pencil"></i>
-                                <span>Editar</span>
-                            </a>
-                        }
-                    </div>
-                </div>
-
-                @* ─── MODAL DE COMENTÁRIOS ─── *@
-                <div id="comments-modal-@post.Id" class="comment-modal-overlay">
-                    <div class="comment-modal-card">
-                        <div class="comment-modal-header">
-                            <h5><i class="bi bi-chat-dots text-primary me-2"></i>Comentários (@post.Comentarios.Count/6)</h5>
-                            <button type="button" class="comment-modal-close" onclick="closeComments(@post.Id)">&times;</button>
-                        </div>
-                        <div class="px-3 pt-2 pb-1 d-flex align-items-center justify-content-between border-bottom" style="border-color:var(--border-subtle);">
-                            <span class="badge bg-success" style="font-size:0.65rem;">@post.Topico</span>
-                            <a asp-controller="Post" asp-action="Detalhes" asp-route-id="@post.Id" class="small" style="color:var(--text-dim);text-decoration:none;">
-                                ver +
-                            </a>
-                        </div>
-
-                        <div class="comment-modal-body-wrapper">
-                            <div class="comment-modal-body">
-                                @if (post.Comentarios.Any())
-                                {
-                                    @foreach (var c in post.Comentarios.OrderByDescending(x => x.DataCriacao).Take(6))
-                                    {
-                                        <div class="comment-item">
-                                            @if (c.Usuario.FotoPerfil != null)
-                                            {
-                                                var fotoBase64 = Convert.ToBase64String(c.Usuario.FotoPerfil);
-                                                <img src="data:image;base64,@fotoBase64" class="comment-avatar" />
-                                            }
-                                            else
-                                            {
-                                                <div class="comment-avatar-placeholder">
-                                                    <i class="bi bi-person-fill text-dim small"></i>
-                                                </div>
-                                            }
-                                            <div class="comment-body">
-                                                <div class="d-flex justify-content-between align-items-center gap-2">
-                                                    <span class="comment-author">@c.Usuario.NomeCompleto</span>
-                                                    <div class="d-flex align-items-center gap-2">
-                                                        <span class="comment-time">@c.DataCriacao.ToString("dd/MM")</span>
-                                                        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
-                                                        {
-                                                            <form asp-controller="Admin" asp-action="ExcluirComentario" method="post" class="d-inline"
-                                                                  onsubmit="return confirm('Excluir comentário?');">
-                                                                @Html.AntiForgeryToken()
-                                                                <input type="hidden" name="id" value="@c.Id" />
-                                                                <input type="hidden" name="postId" value="@post.Id" />
-                                                                <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">
-                                                                    <i class="bi bi-trash"></i>
-                                                                </button>
-                                                            </form>
-                                                        }
-                                                    </div>
-                                                </div>
-                                                <div class="comment-text">@c.Conteudo</div>
-                                            </div>
-                                        </div>
-                                    }
-                                }
-                                else
-                                {
-                                    <p class="text-muted small text-center py-3 mb-0">Nenhum comentário ainda.</p>
-                                }
-
-                                @if (post.Comentarios.Count >= 6)
-                                {
-                                    <div class="alert alert-warning mt-2 mb-0 py-2 small">
-                                        <i class="bi bi-info-circle me-1"></i>
-                                        Limite máximo de 6 comentários atingido.
-                                    </div>
-                                }
-                            </div>
-
-                            @if (post.Imagem != null)
-                            {
-                                var imgBase64 = Convert.ToBase64String(post.Imagem);
-                                <div class="comment-modal-image-panel">
-                                    <div class="floating-image">
-                                        <img src="data:image/png;base64,@imgBase64" />
-                                    </div>
-                                </div>
-                            }
-                        </div>
-
-                        @if (User.Identity?.IsAuthenticated == true && post.Comentarios.Count < 6)
-                        {
-                            <div class="comment-modal-form">
-                                <form asp-controller="Post" asp-action="Comentar" method="post">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="postId" value="@post.Id" />
-                                    <div class="mb-2">
-                                        <textarea name="NovoComentario" rows="2" placeholder="O que você acha?" maxlength="500"></textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary btn-sm w-100">
-                                        <i class="bi bi-send me-1"></i>Comentar
-                                    </button>
-                                </form>
-                            </div>
-                        }
-                        else if (!User.Identity?.IsAuthenticated == true)
-                        {
-                            <div class="comment-modal-form text-center py-2">
-                                <p class="text-muted small mb-0">
-                                    <i class="bi bi-box-arrow-in-right me-1"></i>
-                                    Faça <a asp-controller="Account" asp-action="Login">login</a> para comentar.
-                                </p>
-                            </div>
-                        }
-                    </div>
-                </div>
-            }
+            <a asp-controller="Account" asp-action="EditarPerfil" class="btn btn-primary btn-lg">
+                <i class="bi bi-gear-fill me-2"></i>Atualizar Meu Perfil
+            </a>
         }
         else
         {
-            <div class="text-center py-5">
-                <i class="bi bi-inbox text-dim" style="font-size:3rem;"></i>
-                <p class="text-muted mt-3">Nenhum post encontrado.</p>
-                @if (!User.Identity?.IsAuthenticated == true)
-                {
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-sm">Entrar para criar</a>
-                }
-            </div>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg">
+                <i class="bi bi-rocket-takeoff-fill me-2"></i>Comecar Agora
+            </a>
         }
-    </div>
-
-    <!-- ─── SIDEBAR DIREITA ─── -->
-    <aside class="feed-sidebar">
-        <div class="feed-sidebar-section">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <i class="bi bi-pen-fill text-primary" style="font-size:1.3rem;"></i>
-                <h5 class="fw-bold mb-0">Feed</h5>
-                <span class="badge bg-primary ms-auto">@(posts?.Count ?? 0)</span>
-            </div>
-
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <a asp-controller="Post" asp-action="Create" class="btn btn-primary btn-sm w-100 mt-1">
-                    <i class="bi bi-plus-circle me-1"></i> Novo Post
-                </a>
-            }
-        </div>
-
-        @if (dbQueries.HasValue && dbQueries > 0)
-        {
-            <div class="feed-sidebar-section">
-                <div class="sidebar-section-title">Monitor</div>
-                <div class="db-stat"><i class="bi bi-database"></i> Queries: <strong>@dbQueries</strong></div>
-                <div class="db-stat"><i class="bi bi-clock"></i> Total: <strong>@dbTimeMs?.ToString("F2") ms</strong></div>
-                <div class="db-stat"><i class="bi bi-activity"></i> Última: <strong>@dbLastMs?.ToString("F2") ms</strong></div>
-            </div>
-        }
-
-        <div class="feed-sidebar-section">
-            <div class="sidebar-section-title">Filtros</div>
-            <form method="get" action="/">
-                <div class="mb-2">
-                    <label class="filter-label"><i class="bi bi-person me-1"></i>Usuário</label>
-                    <input type="text" name="usuarioNome" class="form-control form-control-sm"
-                           placeholder="Filtrar..." value="@filtroNome" />
-                </div>
-                <div class="mb-2">
-                    <label class="filter-label"><i class="bi bi-tag me-1"></i>Tópico</label>
-                    <select name="topico" class="form-select form-select-sm">
-                        <option value="">Todos</option>
-                        @foreach (var t in Enum.GetValues<TopicoPost>())
-                        {
-                            var selected = filtroTopico.HasValue && filtroTopico.Value == t;
-                            <option value="@((int)t)" selected="@selected">@t</option>
-                        }
-                    </select>
-                </div>
-                <div class="d-flex gap-1">
-                    <button type="submit" class="btn btn-primary btn-sm w-100">
-                        <i class="bi bi-search"></i> Filtrar
-                    </button>
-                    @if (!string.IsNullOrEmpty(filtroNome) || filtroTopico.HasValue)
-                    {
-                        <a href="/" class="btn btn-outline-secondary btn-sm">
-                            <i class="bi bi-x-lg"></i>
-                        </a>
-                    }
-                </div>
-            </form>
-        </div>
-    </aside>
+    </section>
 
 </div>

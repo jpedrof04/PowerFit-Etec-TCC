@@ -1,0 +1,117 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Detalhes do Membro";
+}
+
+<div class="mb-3">
+    <a asp-controller="Admin" asp-action="Membros" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-0 shadow text-center p-4">
+            <div class="avatar-container mb-3">
+                @if (Model.FotoPerfil != null)
+                {
+                    <img src="data:image;base64,@Convert.ToBase64String(Model.FotoPerfil)"
+                         class="profile-avatar" alt="Foto" />
+                }
+                else
+                {
+                    <div class="profile-avatar-placeholder">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                }
+            </div>
+            <h5 class="fw-bold">@Model.NomeCompleto</h5>
+            <span class="badge bg-primary mb-2">@Model.Perfil</span>
+            @if (Model.Ativo)
+            {
+                <span class="badge bg-success">Ativo</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Inativo</span>
+            }
+        </div>
+
+        @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+        {
+            <div class="card border-0 shadow mt-3">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-trophy me-2"></i>Alterar Plano</h6>
+                    <form asp-controller="Admin" asp-action="AlterarPlano" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="userId" value="@ViewBag.UserId" />
+                        <div class="mb-2">
+                            <select name="plano" class="form-select">
+                                <option value="Basico" selected="@(Model.Plano == PlanoMembro.Basico)">Basico</option>
+                                <option value="Premium" selected="@(Model.Plano == PlanoMembro.Premium)">Premium</option>
+                                <option value="VIP" selected="@(Model.Plano == PlanoMembro.VIP)">VIP</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <input type="date" name="dataVencimento" class="form-control"
+                                   value="@Model.DataVencimento?.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Alterar</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <div class="card border-0 shadow mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Informacoes</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Email</small>
+                        <span>@Model.Email</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Telefone</small>
+                        <span>@(Model.Telefone ?? "—")</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">Data de Nascimento</small>
+                        <span>@(Model.DataNascimento?.ToString("dd/MM/yyyy") ?? "—")</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <small class="text-muted d-block">CPF</small>
+                        <span>@(Model.Cpf ?? "—")</span>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Bio))
+                {
+                    <hr />
+                    <small class="text-muted d-block">Bio</small>
+                    <p class="mb-0">@Model.Bio</p>
+                }
+            </div>
+        </div>
+
+        <div class="card border-0 shadow">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-heart-pulse me-2"></i>Dados Fisicos</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Altura</small>
+                        <span>@(Model.Altura?.ToString("F2") ?? "—") m</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Peso</small>
+                        <span>@(Model.Peso?.ToString("F1") ?? "—") kg</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <small class="text-muted d-block">Objetivo</small>
+                        <span>@(Model.Objetivo ?? "—")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

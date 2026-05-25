@@ -1,66 +1,119 @@
-@model SysPost.ViewModels.RegisterViewModel
+@model PowerFit.ViewModels.RegisterViewModel
 @{
-    ViewData["Title"] = "Criar Conta";
+    ViewData["Title"] = "Matricular-se";
 }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-6 col-lg-5 auth-card">
-        <div class="card">
-            <div class="card-body">
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
                 <div class="text-center mb-4">
-                    <i class="bi bi-pen-fill text-primary" style="font-size:2.5rem;"></i>
-                    <h4 class="fw-bold mt-2">Criar Conta</h4>
-                    <p class="text-muted small">Junte-se à comunidade SysPost</p>
+                    <i class="bi bi-dumbbell-fill text-primary" style="font-size:2.5rem;"></i>
+                    <h4 class="fw-bold mt-2">Faca parte da PowerFit</h4>
+                    <p class="text-muted small">Preencha seus dados para se matricular</p>
                 </div>
 
                 <form asp-controller="Account" asp-action="Register" method="post">
                     @Html.AntiForgeryToken()
 
-                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="NomeCompleto" class="form-label"></label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-                            <input asp-for="NomeCompleto" class="form-control" placeholder="Seu nome completo" />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NomeCompleto" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                <input asp-for="NomeCompleto" class="form-control" placeholder="Seu nome completo" />
+                            </div>
+                            <span asp-validation-for="NomeCompleto" class="text-danger small"></span>
                         </div>
-                        <span asp-validation-for="NomeCompleto" class="text-danger small"></span>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                                <input asp-for="Email" class="form-control" placeholder="seu@email.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
-                            <input asp-for="Email" class="form-control" placeholder="seu@email.com" />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Senha" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                <input asp-for="Senha" class="form-control" placeholder="Sua senha" type="password" />
+                            </div>
+                            <span asp-validation-for="Senha" class="text-danger small"></span>
                         </div>
-                        <span asp-validation-for="Email" class="text-danger small"></span>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ConfirmarSenha" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                <input asp-for="ConfirmarSenha" class="form-control" placeholder="Confirme a senha" type="password" />
+                            </div>
+                            <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
+                        </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Senha" class="form-label"></label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                            <input asp-for="Senha" class="form-control" placeholder="Mínimo 6 caracteres" type="password" />
+                    <hr class="my-3" />
+                    <h6 class="fw-bold mb-3 text-muted"><i class="bi bi-info-circle me-2"></i>Informacoes Fisicas (opcional)</h6>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Telefone" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                <input asp-for="Telefone" class="form-control" placeholder="(11) 99999-9999" />
+                            </div>
                         </div>
-                        <span asp-validation-for="Senha" class="text-danger small"></span>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="DataNascimento" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar-fill"></i></span>
+                                <input asp-for="DataNascimento" class="form-control" type="date" />
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Cpf" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-credit-card-fill"></i></span>
+                                <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" />
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="mb-4">
-                        <label asp-for="ConfirmarSenha" class="form-label"></label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                            <input asp-for="ConfirmarSenha" class="form-control" placeholder="Repita a senha" type="password" />
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Altura" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-rulers"></i></span>
+                                <input asp-for="Altura" class="form-control" placeholder="1.75" step="0.01" />
+                            </div>
                         </div>
-                        <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Peso" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-speedometer2"></i></span>
+                                <input asp-for="Peso" class="form-control" placeholder="75.5" step="0.1" />
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Objetivo" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-bullseye"></i></span>
+                                <input asp-for="Objetivo" class="form-control" placeholder="Ex: Hipertrofia" />
+                            </div>
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100 mb-3">
-                        <i class="bi bi-person-check me-2"></i>Criar Conta
+                    <button type="submit" class="btn btn-primary w-100 mt-2">
+                        <i class="bi bi-person-plus me-2"></i>Matricular-se
                     </button>
 
-                    <div class="text-center">
-                        <a asp-action="Login" class="small">
-                            <i class="bi bi-box-arrow-in-right me-1"></i>Já tem conta? Entrar
+                    <div class="text-center mt-3">
+                        <a asp-controller="Account" asp-action="Login" class="small">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Ja tem conta? Entre
                         </a>
                     </div>
                 </form>

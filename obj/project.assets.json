@@ -4891,11 +4891,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\SysPost\\SysPost.csproj",
-      "projectName": "SysPost",
-      "projectPath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\SysPost\\SysPost.csproj",
+      "projectUniqueName": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\PowerFit\\PowerFit.csproj",
+      "projectName": "PowerFit",
+      "projectPath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\PowerFit\\PowerFit.csproj",
       "packagesPath": "C:\\Users\\alunobcc09\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\SysPost\\obj\\",
+      "outputPath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\PowerFit\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

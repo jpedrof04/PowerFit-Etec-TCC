@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] — SysPost</title>
+    <title>@ViewData["Title"] — PowerFit</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,73 +16,110 @@
 
 <body>
 
+    <header class="top-header">
+        <a asp-controller="Home" asp-action="Index" class="top-header-brand">
+            <i class="bi bi-dumbbell-fill"></i>
+            <span>PowerFit</span>
+        </a>
+
+        <nav class="top-header-nav">
+            <a asp-controller="Home" asp-action="Index" class="top-header-link">
+                <i class="bi bi-house-fill"></i>
+                <span>Inicio</span>
+            </a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Perfil" class="top-header-link">
+                    <i class="bi bi-person-fill"></i>
+                    <span>Meu Perfil</span>
+                </a>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="top-header-link">
+                        <i class="bi bi-shield-fill-check"></i>
+                        <span>Admin</span>
+                    </a>
+                }
+            }
+        </nav>
+
+        <div class="top-header-right">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="top-header-user">
+                    <i class="bi bi-person-circle"></i>
+                    <span>@User.Identity.Name</span>
+                </div>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Entrar
+                </a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm">
+                    <i class="bi bi-person-plus me-1"></i>Matricule-se
+                </a>
+            }
+        </div>
+    </header>
+
     <div class="app-layout">
 
         <nav class="sidebar">
-            <div class="sidebar-brand">
-                <a asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-pen-fill"></i>
-                    <span>SysPost</span>
-                </a>
-            </div>
+            <a asp-controller="Home" asp-action="Index" class="sidebar-link" title="Inicio">
+                <i class="bi bi-house-fill"></i>
+                <span class="tooltip-text">Inicio</span>
+            </a>
 
-            <div class="sidebar-nav">
-                <a asp-controller="Home" asp-action="Index" class="sidebar-link">
-                    <i class="bi bi-house-fill"></i>
-                    <span>Início</span>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Perfil" class="sidebar-link" title="Meu Perfil">
+                    <i class="bi bi-person-fill"></i>
+                    <span class="tooltip-text">Meu Perfil</span>
                 </a>
 
-                @if (User.Identity?.IsAuthenticated == true)
+                @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
                 {
-                    <a asp-controller="Post" asp-action="Create" class="sidebar-link">
-                        <i class="bi bi-plus-circle"></i>
-                        <span>Criar Post</span>
+                    <a asp-controller="Admin" asp-action="Index" class="sidebar-link admin-link" title="Admin">
+                        <i class="bi bi-shield-check"></i>
+                        <span class="tooltip-text">Admin</span>
                     </a>
 
-                    <a asp-controller="Post" asp-action="MeusPosts" class="sidebar-link">
-                        <i class="bi bi-file-earmark-post"></i>
-                        <span>Meus Posts</span>
+                    <a asp-controller="Admin" asp-action="Membros" class="sidebar-link admin-link" title="Membros">
+                        <i class="bi bi-people-fill"></i>
+                        <span class="tooltip-text">Membros</span>
                     </a>
-
-                    <a asp-controller="Usuario" asp-action="Index" class="sidebar-link">
-                        <i class="bi bi-person-circle"></i>
-                        <span>Minha Área</span>
-                    </a>
-
-                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
-                    {
-                        <a asp-controller="Admin" asp-action="Index" class="sidebar-link admin-link">
-                            <i class="bi bi-shield-fill-check"></i>
-                            <span>Admin</span>
-                        </a>
-                    }
                 }
-            </div>
+            }
 
             <div class="sidebar-footer">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <div class="sidebar-user">
-                        <i class="bi bi-person-fill"></i>
-                        <span>@User.Identity.Name</span>
-                    </div>
                     <form asp-controller="Account" asp-action="Logout" method="post">
                         @Html.AntiForgeryToken()
-                        <button type="submit" class="sidebar-link logout-link">
+                        <button type="submit" class="sidebar-link logout-link" title="Sair">
                             <i class="bi bi-box-arrow-right"></i>
-                            <span>Sair</span>
+                            <span class="tooltip-text">Sair</span>
                         </button>
                     </form>
                 }
                 else
                 {
-                    <a asp-controller="Account" asp-action="Login" class="sidebar-link">
+                    <a asp-controller="Account" asp-action="Login" class="sidebar-link" title="Entrar">
                         <i class="bi bi-box-arrow-in-right"></i>
-                        <span>Entrar</span>
+                        <span class="tooltip-text">Entrar</span>
                     </a>
-                    <a asp-controller="Account" asp-action="Register" class="sidebar-link">
+                    <a asp-controller="Account" asp-action="Register" class="sidebar-link" title="Matricular">
                         <i class="bi bi-person-plus"></i>
-                        <span>Registrar</span>
+                        <span class="tooltip-text">Matricular</span>
                     </a>
                 }
             </div>
@@ -124,8 +161,8 @@
 
     <footer class="footer-bar">
         <small class="text-muted">
-            <i class="bi bi-pen-fill me-1"></i>
-            &copy; @DateTime.Now.Year — SysPost
+            <i class="bi bi-dumbbell-fill me-1"></i>
+            &copy; @DateTime.Now.Year — PowerFit Academia
         </small>
     </footer>
 
@@ -135,5 +172,4 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
-
 </html>

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ogNGzt/FxVM=",
+  "dgSpecHash": "+hemwhxYA9A=",
   "success": true,
-  "projectFilePath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\SysPost\\SysPost.csproj",
+  "projectFilePath": "C:\\Users\\alunobcc09\\Desktop\\MY-WS\\PowerFit\\PowerFit.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\alunobcc09\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\alunobcc09\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

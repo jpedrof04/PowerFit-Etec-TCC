@@ -1,39 +1,16 @@
-@model SysPost.ViewModels.EditarPerfilViewModel
+@model EditarPerfilViewModel
 @{
     ViewData["Title"] = "Editar Perfil";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-8 col-lg-6 auth-card">
-        <div class="card">
-            <div class="card-body">
-                <div class="text-center mb-4">
-                    <i class="bi bi-pencil text-primary" style="font-size:2rem;"></i>
-                    <h4 class="fw-bold mt-2">Editar Perfil</h4>
-                </div>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-4"><i class="bi bi-pencil me-2"></i>Editar Perfil</h4>
 
-                @if (Model.FotoAtual != null && Model.FotoAtual.Length > 0)
-                {
-                    var base64 = Convert.ToBase64String(Model.FotoAtual);
-                    <div class="text-center mb-4">
-                        <img src="data:image;base64,@base64"
-                             id="preview"
-                             class="profile-avatar" />
-                    </div>
-                }
-                else
-                {
-                    <div class="text-center mb-4">
-                        <div class="profile-avatar-placeholder" id="preview-placeholder">
-                            <i class="bi bi-person-fill text-muted" style="font-size:2.5rem;"></i>
-                        </div>
-                    </div>
-                }
-
-                <form asp-action="EditarPerfil" method="post" enctype="multipart/form-data">
+                <form asp-controller="Account" asp-action="EditarPerfil" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
-
-                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
                     <div class="mb-3">
                         <label asp-for="NomeCompleto" class="form-label"></label>
@@ -44,23 +21,76 @@
                     <div class="mb-3">
                         <label asp-for="Bio" class="form-label"></label>
                         <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
-                        <span asp-validation-for="Bio" class="text-danger small"></span>
                     </div>
+
+                    <hr />
+                    <h6 class="fw-bold mb-3">Foto de Perfil</h6>
 
                     <div class="mb-3">
-                        <label asp-for="FotoArquivo" class="form-label"></label>
-                        <input asp-for="FotoArquivo" class="form-control" type="file"
-                               accept="image/*" onchange="previewFoto(this)" />
+                        @if (Model.FotoAtual != null)
+                        {
+                            <div class="mb-2">
+                                <img src="data:image;base64,@Convert.ToBase64String(Model.FotoAtual)"
+                                     class="profile-avatar-sm" alt="Foto atual" />
+                                <small class="text-muted ms-2">Foto atual</small>
+                            </div>
+                        }
+                        <label asp-for="FotoArquivo" class="form-label">Nova foto</label>
+                        <input asp-for="FotoArquivo" class="form-control" type="file" accept=".jpg,.png,.gif,.jpeg,.webp" />
                         <span asp-validation-for="FotoArquivo" class="text-danger small"></span>
-                        <div class="form-text">Máximo 2MB. Formatos: JPG, PNG, GIF, WEBP.</div>
+                        <small class="text-muted d-block">Max 2MB. Formatos: JPG, PNG, GIF, WEBP</small>
                     </div>
 
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg me-1"></i>Salvar
-                        </button>
-                        <a asp-action="Perfil" class="btn btn-outline-secondary">Cancelar</a>
+                    <hr />
+                    <h6 class="fw-bold mb-3">Informacoes Pessoais</h6>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Telefone" class="form-label"></label>
+                            <input asp-for="Telefone" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DataNascimento" class="form-label"></label>
+                            <input asp-for="DataNascimento" class="form-control" type="date" />
+                        </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Cpf" class="form-label"></label>
+                            <input asp-for="Cpf" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ContatoEmergencia" class="form-label"></label>
+                            <input asp-for="ContatoEmergencia" class="form-control" />
+                        </div>
+                    </div>
+
+                    <hr />
+                    <h6 class="fw-bold mb-3">Informacoes Fisicas</h6>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Altura" class="form-label"></label>
+                            <input asp-for="Altura" class="form-control" step="0.01" placeholder="1.75" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Peso" class="form-label"></label>
+                            <input asp-for="Peso" class="form-control" step="0.1" placeholder="75.5" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Objetivo" class="form-label"></label>
+                            <input asp-for="Objetivo" class="form-control" placeholder="Ex: Hipertrofia" />
+                        </div>
+                    </div>
+
+                    <hr />
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>Salvar Alteracoes
+                    </button>
+                    <a asp-controller="Account" asp-action="Perfil" class="btn btn-outline-secondary ms-2">
+                        <i class="bi bi-x-lg me-1"></i>Cancelar
+                    </a>
                 </form>
             </div>
         </div>
@@ -69,23 +99,4 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script>
-        function previewFoto(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    let img = document.getElementById('preview');
-                    const placeholder = document.getElementById('preview-placeholder');
-                    if (!img) {
-                        img = document.createElement('img');
-                        img.id = 'preview';
-                        img.className = 'profile-avatar';
-                        if (placeholder) placeholder.replaceWith(img);
-                    }
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
 }

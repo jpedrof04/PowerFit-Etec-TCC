@@ -1,4 +1,4 @@
-namespace SysPost.Models;
+namespace PowerFit.Models;
 
 public class ErrorViewModel
 {

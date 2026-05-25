@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Membros";
+    var membros = ViewBag.Membros as List<(Usuario Usuario, IList<string> Roles)> ?? new();
+    var busca = ViewBag.Busca as string;
+    var filtroPlano = ViewBag.FiltroPlano as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-people me-2"></i>Membros</h4>
+    <span class="text-muted small">@membros.Count membro(s)</span>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome ou email..." value="@busca" />
+    </div>
+    <div class="col-md-3">
+        <select name="plano" class="form-select">
+            <option value="">Todos os planos</option>
+            <option value="Basico" selected="@(filtroPlano == "Basico")">Basico</option>
+            <option value="Premium" selected="@(filtroPlano == "Premium")">Premium</option>
+            <option value="VIP" selected="@(filtroPlano == "VIP")">VIP</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+    </div>
+    <div class="col-md-2">
+        <a asp-controller="Admin" asp-action="Membros" class="btn btn-outline-secondary w-100">Limpar</a>
+    </div>
+</form>
+
+<div class="card border-0 shadow">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Plano</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Acoes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var (user, roles) in membros)
+                {
+                    <tr>
+                        <td>@user.NomeCompleto</td>
+                        <td>@user.Email</td>
+                        <td><span class="badge bg-info">@user.Plano</span></td>
+                        <td>
+                            @foreach (var role in roles)
+                            {
+                                <span class="badge bg-secondary me-1">@role</span>
+                            }
+                        </td>
+                        <td>
+                            @if (user.Ativo)
+                            {
+                                <span class="badge bg-success">Ativo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inativo</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a asp-controller="Admin" asp-action="DetalhesMembro" asp-route-id="@user.Id"
+                                   class="btn btn-outline-primary" title="Detalhes">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                @if (!roles.Contains("SuperAdmin"))
+                                {
+                                    <form asp-controller="Admin" asp-action="AlternarAtivo" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@user.Id" />
+                                        <button type="submit" class="btn btn-outline-warning"
+                                                title="@(user.Ativo ? "Desativar" : "Ativar")">
+                                            <i class="bi bi-pause-circle"></i>
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!membros.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Nenhum membro encontrado</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

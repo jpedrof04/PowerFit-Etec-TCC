@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System.Data.Common;
 
-namespace SysPost.Services;
+namespace PowerFit.Services;
 
 public class QueryMonitorInterceptor : DbCommandInterceptor
 {

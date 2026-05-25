@@ -1,14 +1,10 @@
-using System.ComponentModel;
-using SysPost.Models;
+using PowerFit.Models;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Identity.Client;
 
-namespace SysPost.Data
+namespace PowerFit.Data
 {
-    
     public class AppDbSeed
     {
-        //metodo original - us o DI ( para o banco principal )
         public static async Task InicializarAsync(IServiceProvider serviceProvider)
         {
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
@@ -16,7 +12,6 @@ namespace SysPost.Data
             await SeedRolesEUsuarios(roleManager, userManager);
         }
 
-        //metodo para bancos adicionais
         public static async Task InicializarComContextoAsync(AppDbContext db)
         {
             var roleStore = new Microsoft.AspNetCore.Identity.EntityFrameworkCore.RoleStore<IdentityRole>(db);
@@ -28,7 +23,6 @@ namespace SysPost.Data
                 new UpperInvariantLookupNormalizer(),
                 new IdentityErrorDescriber(),
                 null!
-
             );
 
             var userManager = new UserManager<Usuario>(
@@ -44,44 +38,39 @@ namespace SysPost.Data
 
             await SeedRolesEUsuarios(roleManager, userManager);
             await db.SaveChangesAsync();
-
         }
 
         private static async Task SeedRolesEUsuarios(
             RoleManager<IdentityRole> roleManager,
             UserManager<Usuario> userManager)
         {
-            //roles
             foreach (var role in new[] { "SuperAdmin", "Admin", "User" })
             {
                 if (!await roleManager.RoleExistsAsync(role))
                     await roleManager.CreateAsync(new IdentityRole(role));
             }
 
-            //Super Admin
             await CriarUsuarioSeNaoExistir(userManager,
-                email: "super@sis.com",
+                email: "super@powerfit.com",
                 senha: "Super@123",
                 nome: "Super Admin",
                 bio: "Conta de super administrador",
                 role: "SuperAdmin"
             );
 
-            //Admin padrão
             await CriarUsuarioSeNaoExistir(userManager,
-                email: "admin@sis.com",
+                email: "admin@powerfit.com",
                 senha: "Admin@123",
-                nome: "Admin do sistema guys",
+                nome: "Admin PowerFit",
                 bio: "Conta de admin",
                 role: "Admin"
             );
 
-            //usuario padrao
             await CriarUsuarioSeNaoExistir(userManager,
-                email: "usuario@sis.com",
-                senha: "Usuario@123",
-                nome: "usuario do sistema guys",
-                bio: "Conta de user normal",
+                email: "aluno@powerfit.com",
+                senha: "Aluno@123",
+                nome: "Aluno Teste",
+                bio: "Conta de aluno",
                 role: "User"
             );
         }
@@ -94,18 +83,17 @@ namespace SysPost.Data
 
             var user = new Usuario
             {
-              UserName = email,
-              Email = email,
-              NomeCompleto = nome,
-              EmailConfirmed = true,
-              DataCadastro = DateTime.Now,
-              Bio = bio  
+                UserName = email,
+                Email = email,
+                NomeCompleto = nome,
+                EmailConfirmed = true,
+                DataCadastro = DateTime.Now,
+                Bio = bio
             };
 
             var resultado = await userManager.CreateAsync(user, senha);
             if (resultado.Succeeded)
                 await userManager.AddToRoleAsync(user, role);
         }
-
     }
 }

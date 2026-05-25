@@ -1,9 +1,8 @@
-using SysPost.Data;
-using SysPost.Models;
-using SysPost.Services;
+using PowerFit.Data;
+using PowerFit.Models;
+using PowerFit.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,16 +35,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromDays(30);
     options.SlidingExpiration = true;
 });
-// Add services to the container.
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -61,11 +58,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
-
-
-
-// SEED: aplica migrations e seed no banco configurado --------------------------------
 using (var scope = app.Services.CreateAsyncScope())
 {
     var services = scope.ServiceProvider;
@@ -75,12 +67,13 @@ using (var scope = app.Services.CreateAsyncScope())
     {
         var db = services.GetRequiredService<AppDbContext>();
         db.Database.Migrate();
-        await AppDbSeed.InicializarAsync(services); //aparentemente vou criar isso ainda
+        await AppDbSeed.InicializarAsync(services);
         logger.LogInformation("banco de dados OK");
     }
     catch (Exception ex)
     {
-        logger.LogError(ex ,"Erro no banco de dados");
+        logger.LogError(ex, "Erro no banco de dados");
     }
 }
+
 app.Run();

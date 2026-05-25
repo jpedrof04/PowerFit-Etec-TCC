@@ -1,71 +1,56 @@
-using SysPost.Models;
-using SysPost.ViewModels;
-using Microsoft.AspNetCore;
+using PowerFit.Models;
+using PowerFit.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace SysPost.Controllers 
+namespace PowerFit.Controllers
 {
-    //gerencia autenticação: login, registro, logout e perfil
     public class AccountController : Controller
     {
-
         private readonly UserManager<Usuario> _userManager;
         private readonly SignInManager<Usuario> _signInManager;
-        private readonly IWebHostEnvironment _webHostEnviroment;
 
         public AccountController(
             UserManager<Usuario> userManager,
-            SignInManager<Usuario> signInManager,
-            IWebHostEnvironment webHostEnvironment)
+            SignInManager<Usuario> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
-            _webHostEnviroment = webHostEnvironment;
         }
 
         private async Task<Usuario?> GetCurrentUserAsync()
         {
-            var user = await _userManager.GetUserAsync(User);
-            return user;
+            return await _userManager.GetUserAsync(User);
         }
 
         private static (bool isValid, string? error) ValidatePhotoFile(IFormFile file)
         {
             var extensoesPermitidas = new[] { ".jpg", ".png", ".gif", ".jpeg", ".webp" };
-            var extesao = Path.GetExtension(file.FileName).ToLowerInvariant();
+            var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
 
-            if (!extensoesPermitidas.Contains(extesao))
-                return (false, "apenas imagens sao permitidas (.jpg, .png, .gif, .jpeg, .webp)");
+            if (!extensoesPermitidas.Contains(ext))
+                return (false, "Apenas imagens sao permitidas (.jpg, .png, .gif, .jpeg, .webp)");
 
             if (file.Length > 2 * 1024 * 1024)
-                return (false, "a imagem deve ter no maximo 2MB");
+                return (false, "A imagem deve ter no maximo 2MB");
 
             return (true, null);
         }
 
-        //----------------LOGIN----------------------------
-
-        [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
             if (User.Identity?.IsAuthenticated == true)
-                return RedirectToAction("index", "Home");
-
+                return RedirectToAction("Index", "Home");
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
-
-            if (!ModelState.IsValid)
-                return View(model);
+            if (!ModelState.IsValid) return View(model);
 
             var resultado = await _signInManager.PasswordSignInAsync(
                 model.Email, model.Senha, isPersistent: model.LembrarMe, lockoutOnFailure: false);
@@ -74,7 +59,6 @@ namespace SysPost.Controllers
             {
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return Redirect(returnUrl);
-
                 return RedirectToAction("Index", "Home");
             }
 
@@ -82,26 +66,17 @@ namespace SysPost.Controllers
             return View(model);
         }
 
-
-        // ----- REGISTRO -------
-
-
-        [HttpGet]
         public IActionResult Register()
         {
             if (User.Identity?.IsAuthenticated == true)
                 return RedirectToAction("Index", "Home");
-
             return View();
         }
 
- 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            if (!ModelState.IsValid) return View(model);
 
             var usuario = new Usuario
             {
@@ -109,15 +84,22 @@ namespace SysPost.Controllers
                 Email = model.Email,
                 NomeCompleto = model.NomeCompleto,
                 DataCadastro = DateTime.UtcNow,
-                EmailConfirmed = true
+                EmailConfirmed = true,
+                Telefone = model.Telefone,
+                DataNascimento = model.DataNascimento,
+                Cpf = model.Cpf,
+                Altura = model.Altura,
+                Peso = model.Peso,
+                Objetivo = model.Objetivo
             };
 
             var resultado = await _userManager.CreateAsync(usuario, model.Senha);
 
             if (resultado.Succeeded)
             {
-                await _userManager.AddToRoleAsync(usuario, "User"); //aq a role de Usuario simples é passada
+                await _userManager.AddToRoleAsync(usuario, "User");
                 await _signInManager.SignInAsync(usuario, isPersistent: false);
+                TempData["Sucesso"] = "Cadastro realizado com sucesso! Bem-vindo a PowerFit!";
                 return RedirectToAction("Index", "Home");
             }
 
@@ -127,21 +109,14 @@ namespace SysPost.Controllers
             return View(model);
         }
 
-
-        //logout
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize]
-
+        [HttpPost, ValidateAntiForgeryToken, Authorize]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
 
-        //perfil
-        [HttpGet]
-        [Authorize]
+        [HttpGet, Authorize]
         public async Task<IActionResult> Perfil()
         {
             var usuario = await GetCurrentUserAsync();
@@ -156,17 +131,24 @@ namespace SysPost.Controllers
                 Bio = usuario.Bio,
                 FotoPerfil = usuario.FotoPerfil,
                 DataCadastro = usuario.DataCadastro,
-                Perfil = roles.FirstOrDefault() ?? "User"
+                Perfil = roles.FirstOrDefault() ?? "User",
+                Telefone = usuario.Telefone,
+                DataNascimento = usuario.DataNascimento,
+                Cpf = usuario.Cpf,
+                ContatoEmergencia = usuario.ContatoEmergencia,
+                ObservacoesMedicas = usuario.ObservacoesMedicas,
+                Plano = usuario.Plano,
+                DataVencimento = usuario.DataVencimento,
+                Altura = usuario.Altura,
+                Peso = usuario.Peso,
+                Objetivo = usuario.Objetivo,
+                Ativo = usuario.Ativo
             };
 
             return View(vm);
         }
 
-
-        //editar perfil
-
-        [HttpGet]
-        [Authorize]
+        [HttpGet, Authorize]
         public async Task<IActionResult> EditarPerfil()
         {
             var usuario = await GetCurrentUserAsync();
@@ -176,24 +158,37 @@ namespace SysPost.Controllers
             {
                 NomeCompleto = usuario.NomeCompleto,
                 Bio = usuario.Bio,
-                FotoAtual = usuario.FotoPerfil
+                FotoAtual = usuario.FotoPerfil,
+                Telefone = usuario.Telefone,
+                DataNascimento = usuario.DataNascimento,
+                Cpf = usuario.Cpf,
+                ContatoEmergencia = usuario.ContatoEmergencia,
+                ObservacoesMedicas = usuario.ObservacoesMedicas,
+                Altura = usuario.Altura,
+                Peso = usuario.Peso,
+                Objetivo = usuario.Objetivo
             };
             return View(vm);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize]
+        [HttpPost, ValidateAntiForgeryToken, Authorize]
         public async Task<IActionResult> EditarPerfil(EditarPerfilViewModel model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            if (!ModelState.IsValid) return View(model);
 
             var usuario = await GetCurrentUserAsync();
             if (usuario == null) return NotFound();
 
             usuario.NomeCompleto = model.NomeCompleto;
             usuario.Bio = model.Bio;
+            usuario.Telefone = model.Telefone;
+            usuario.DataNascimento = model.DataNascimento;
+            usuario.Cpf = model.Cpf;
+            usuario.ContatoEmergencia = model.ContatoEmergencia;
+            usuario.ObservacoesMedicas = model.ObservacoesMedicas;
+            usuario.Altura = model.Altura;
+            usuario.Peso = model.Peso;
+            usuario.Objetivo = model.Objetivo;
 
             if (model.FotoArquivo != null && model.FotoArquivo.Length > 0)
             {
@@ -211,11 +206,8 @@ namespace SysPost.Controllers
             }
 
             await _userManager.UpdateAsync(usuario);
-
             TempData["Sucesso"] = "Perfil atualizado com sucesso!";
             return RedirectToAction("Perfil");
-
         }
     }
-
 }
